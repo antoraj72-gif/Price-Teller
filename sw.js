@@ -1,7 +1,7 @@
-/* Price Teller offline cache – version 3120c1ac8e24
+/* Price Teller offline cache – version 9db89eac588a
    First visit stores the app on the device; later it opens instantly, even with no internet.
    When a newer Price Teller is uploaded, it is fetched quietly and used from the next launch. */
-const CACHE = 'price-teller-3120c1ac8e24';
+const CACHE = 'price-teller-9db89eac588a';
 // Only the small files are stored at install, so the phone can offer "Install app" straight away.
 // The big app page is stored right after, in the background.
 const SMALL = ['manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v2.png', 'apple-touch-icon-v2.png', 'favicon-64-v2.png'];
@@ -13,6 +13,7 @@ self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
   const url = new URL(req.url); if (url.origin !== location.origin) return;
   if (url.pathname.endsWith('/version.json')) return;  // update check always asks the website
+  if (url.pathname.endsWith('/photos.ptimg')) return;  // owner's locked photo file is always read fresh
   const key = req.mode === 'navigate' ? 'index.html' : req;
   e.respondWith(caches.open(CACHE).then(async c => {
     const hit = await c.match(key, {ignoreSearch: true});
