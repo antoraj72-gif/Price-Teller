@@ -1,7 +1,7 @@
-/* Price Teller offline cache – version b2034bce4622
+/* Price Teller offline cache – version 3120c1ac8e24
    First visit stores the app on the device; later it opens instantly, even with no internet.
    When a newer Price Teller is uploaded, it is fetched quietly and used from the next launch. */
-const CACHE = 'price-teller-b2034bce4622';
+const CACHE = 'price-teller-3120c1ac8e24';
 // Only the small files are stored at install, so the phone can offer "Install app" straight away.
 // The big app page is stored right after, in the background.
 const SMALL = ['manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'icon-maskable-512-v2.png', 'apple-touch-icon-v2.png', 'favicon-64-v2.png'];
